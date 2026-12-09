@@ -2,7 +2,7 @@
 {{ config(materialized='incremental', incremental_strategy='append') }}
 
 select
-    url,
+    source_url,
     page_url,
     sha256,
     bytes,
@@ -14,4 +14,4 @@ from {{ ref('stg_source_file') }}
 {% if is_incremental() %}
 where sha256 not in (select sha256 from {{ this }})
 {% endif %}
-order by retrieved_at, url
+order by retrieved_at, source_url

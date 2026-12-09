@@ -3,7 +3,7 @@
    ページを解決できなかった行は page_id が null。 #}
 
 select
-    strptime(regexp_extract(filename, '(\d{8})-', 1), '%Y%m%d')::date as date,
+    strptime(regexp_extract(filename, '(\d{8})-', 1), '%Y%m%d')::date as view_date,
     regexp_extract(filename, '-(user|automated)-', 1) as agent_type,
     title,
     try_cast(page_id as bigint) as page_id,
