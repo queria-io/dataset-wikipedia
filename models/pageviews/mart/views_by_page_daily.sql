@@ -3,7 +3,7 @@
 {{ config(materialized='incremental', incremental_strategy='append') }}
 
 select
-    date,
+    view_date,
     page_id,
     coalesce(sum(daily_total) filter (agent_type = 'user'), 0)::integer as views,
     coalesce(sum(daily_total) filter (agent_type = 'user' and access_method = 'desktop'), 0)::integer as desktop_views,
@@ -13,7 +13,7 @@ select
 from {{ ref('stg_pageviews') }}
 where page_id is not null
 {% if is_incremental() %}
-    and date > (select max(date) from {{ this }})
+    and view_date > (select max(view_date) from {{ this }})
 {% endif %}
-group by date, page_id
-order by date, page_id
+group by view_date, page_id
+order by view_date, page_id
