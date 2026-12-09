@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 1 日ごとの閲覧数の上位 1,000 記事
-description: |-
-  1 日ごとに人のアクセスの閲覧数が多い 1,000 記事です。記事（標準名前空間）だけで、メインページは除きます。
+title:
+  ja: "1 日ごとの閲覧数の上位 1,000 記事"
+  en: "Top 1,000 articles by daily views"
+description:
+  ja: |-
+    1 日ごとに人のアクセスの閲覧数が多い 1,000 記事です。記事（標準名前空間）だけで、メインページは除きます。
 
-  - view_date は UTC の日付です
+    - view_date は UTC の日付です
+  en: |-
+    The 1,000 articles with the most human views each day. Only articles (the main namespace) are included, and the Main Page is excluded.
+
+    - view_date is a UTC date
 primary_key: [view_date, rank]
 sources: [pageview_complete]
 columns:
