@@ -5,7 +5,7 @@
 
 with cells as (
     select
-        date,
+        view_date,
         page_id,
         access_method,
         agent_type,
@@ -14,14 +14,14 @@ with cells as (
     from {{ ref('stg_pageviews') }}
     where page_id is not null
     {% if is_incremental() %}
-        and date > (select max(timezone('UTC', hour))::date from {{ this }})
+        and view_date > (select max(timezone('UTC', view_hour_at))::date from {{ this }})
     {% endif %}
 ),
 
 counts as (
     select
-        date,
-        timezone('UTC', date + to_hours(ascii(cell[1]) - ascii('A'))) as hour,
+        view_date,
+        timezone('UTC', view_date + to_hours(ascii(cell[1]) - ascii('A'))) as view_hour_at,
         page_id,
         access_method,
         agent_type,
@@ -30,7 +30,7 @@ counts as (
     from cells
 )
 
-select hour, page_id, access_method, agent_type, sum(views)::integer as views, source_sha256
+select view_hour_at, page_id, access_method, agent_type, sum(views)::integer as views, source_sha256
 from counts
-group by date, hour, page_id, access_method, agent_type, source_sha256
-order by date, page_id, access_method, agent_type, hour
+group by view_date, view_hour_at, page_id, access_method, agent_type, source_sha256
+order by view_date, page_id, access_method, agent_type, view_hour_at

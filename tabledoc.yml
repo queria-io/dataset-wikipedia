@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: wikipedia
-title: Wikipedia 日本語版のページビュー
-description: |-
-  日本語版 Wikipedia の記事ごとの閲覧数です。1 時間ごと・アクセス方法（PC・モバイル Web・アプリ）ごとに、人のアクセスと bot と判定されたアクセスを分けて収録し、毎日更新します。
+title:
+  ja: Wikipedia 日本語版のページビュー
+  en: Japanese Wikipedia Page Views
+description:
+  ja: |-
+    日本語版 Wikipedia の記事ごとの閲覧数です。1 時間ごと・アクセス方法（PC・モバイル Web・アプリ）ごとに、人のアクセスと bot と判定されたアクセスを分けて収録し、毎日更新します。
 
-  出典：Wikimedia Foundation「Pageview complete dumps」（CC0）、日本語版 Wikipedia のデータベースダンプ。Queria が加工したものです。
+    出典：Wikimedia Foundation「Pageview complete dumps」（CC0）、日本語版 Wikipedia のデータベースダンプ。Queria が加工したものです。
+  en: |-
+    Page views of each article of Japanese Wikipedia. Views are recorded for each hour and each access method (desktop, mobile web and app), with human traffic and traffic identified as bots kept separate. Updated daily.
+
+    Source: Wikimedia Foundation "Pageview complete dumps" (CC0) and the database dumps of Japanese Wikipedia. Processed by Queria.
 image: cover.png
 topics:
   - Wikipedia

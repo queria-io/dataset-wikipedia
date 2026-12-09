@@ -1,7 +1,7 @@
 {# 取得した元のファイル。1 行が 1 ファイル。取得日時を日時にする #}
 
 select
-    url,
+    url as source_url,
     page_url,
     sha256,
     bytes,

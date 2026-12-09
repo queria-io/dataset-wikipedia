@@ -15,6 +15,7 @@ from dbt.cli.main import dbtRunner
 
 from pipelines.page import download_page
 from pipelines.pageviews import download_pageviews
+from pipelines.rename_published import rename_published
 
 # dbt を読み込むとルートロガーが先に設定されるので、force で上書きする
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -38,12 +39,12 @@ def published_state() -> tuple[date | None, date | None]:
     tables = {name for (name,) in con.execute(
         "SELECT table_name FROM duckdb_tables() WHERE database_name = 'wikipedia' AND schema_name = 'pageviews'"
     ).fetchall()}
-    last_day = con.execute("SELECT max(date) FROM wikipedia.pageviews.daily").fetchone()[0] if "daily" in tables else None
-    # source_sha256 の無い page は、その列を足す前のビルドのもの。ダンプを取り直して作り直す
+    last_day = con.execute("SELECT max(view_date) FROM wikipedia.pageviews.views_by_page_daily").fetchone()[0] if "views_by_page_daily" in tables else None
+    # source_sha256 の無い pages は、その列を足す前のビルドのもの。ダンプを取り直して作り直す
     page_columns = {name for (name,) in con.execute(
-        "SELECT column_name FROM duckdb_columns() WHERE database_name = 'wikipedia' AND schema_name = 'pageviews' AND table_name = 'page'"
+        "SELECT column_name FROM duckdb_columns() WHERE database_name = 'wikipedia' AND schema_name = 'pageviews' AND table_name = 'pages'"
     ).fetchall()}
-    dump = con.execute("SELECT max(dump_date) FROM wikipedia.pageviews.page").fetchone()[0] if "source_sha256" in page_columns else None
+    dump = con.execute("SELECT max(dump_date) FROM wikipedia.pageviews.pages").fetchone()[0] if "source_sha256" in page_columns else None
     return last_day, dump
 
 
@@ -56,6 +57,9 @@ def dbt_build(select: list[str]) -> None:
 
 
 def main():
+    # 公開中のバージョンの旧い表名と列名を付け替える。初回の公開の後に消す
+    rename_published()
+
     logger.info("1/4: 公開中のバージョン")
     last_day, dump = published_state()
     logger.info("最後の日 %s、ページの一覧 %s", last_day, dump)
@@ -66,10 +70,10 @@ def main():
     logger.info("3/4: page (jawiki-*-page.sql.gz)")
     new_dump = download_page(dump)
 
-    # ページの一覧が変わらないときは page を作り直さない（上位の表は公開中の page を読む）
-    select = (["page"] if new_dump else []) + (["hourly", "daily", "daily_top"] if days else [])
+    # ページの一覧が変わらないときは pages を作り直さない（上位の表は公開中の pages を読む）
+    select = (["pages"] if new_dump else []) + (["views_by_page_hourly", "views_by_page_daily", "top_pages_daily"] if days else [])
     if select:
-        select.append("source_file")
+        select.append("source_files")
     if not select:
         logger.info("新しい日もダンプも無いので dbt を回さない")
         return
