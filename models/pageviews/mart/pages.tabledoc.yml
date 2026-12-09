@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ページの一覧
-description: |-
-  日本語版 Wikipedia のページです。1 行が 1 ページで、ページ ID・名前空間・記事名を持ちます。記事名から page_id を引くのに使います。
+title:
+  ja: ページの一覧
+  en: Pages
+description:
+  ja: |-
+    日本語版 Wikipedia のページです。1 行が 1 ページで、ページ ID・名前空間・記事名を持ちます。記事名から page_id を取得するのに使います。
 
-  - 記事は namespace = 0 です
-  - 転送ページは入れていません。ダンプの時点で削除されているページは入りません
+    - 記事は namespace = 0 です
+    - 転送ページは入れていません。ダンプの時点で削除されているページは入りません
+  en: |-
+    Pages of Japanese Wikipedia. Each row is one page, with the page ID, namespace, and article title. Use it to look up page_id from an article title.
+
+    - Articles have namespace = 0
+    - Redirect pages are not included. Pages that were deleted by the time of the dump are not included
 primary_key: [page_id]
 sources: [latest]
 columns:
