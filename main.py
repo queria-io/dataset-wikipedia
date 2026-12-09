@@ -15,6 +15,7 @@ from dbt.cli.main import dbtRunner
 
 from pipelines.page import download_page
 from pipelines.pageviews import download_pageviews
+from pipelines.rename_published import rename_published
 
 # dbt を読み込むとルートロガーが先に設定されるので、force で上書きする
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -56,6 +57,9 @@ def dbt_build(select: list[str]) -> None:
 
 
 def main():
+    # 公開中のバージョンの旧い表名と列名を付け替える。初回の公開の後に消す
+    rename_published()
+
     logger.info("1/4: 公開中のバージョン")
     last_day, dump = published_state()
     logger.info("最後の日 %s、ページの一覧 %s", last_day, dump)
