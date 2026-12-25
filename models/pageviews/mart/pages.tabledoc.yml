@@ -17,15 +17,31 @@ primary_key: [page_id]
 sources: [latest]
 columns:
   - name: page_id
-    title: ページ ID
+    title:
+      ja: ページ ID
+      en: Page ID
   - name: namespace
-    title: 名前空間
-    description: 0 が記事、14 が Category、10 が Template など
+    title:
+      ja: 名前空間
+      en: Namespace
+    description:
+      ja: 0 が記事、14 が Category、10 が Template など
+      en: 0 is article, 14 is Category, 10 is Template, etc.
   - name: title
-    title: 記事名
-    description: 名前空間の接頭辞を除いた名前。空白は _
+    title:
+      ja: 記事名
+      en: Article name
+    description:
+      ja: 名前空間の接頭辞を除いた名前。空白は _
+      en: Name with the namespace prefix removed. Spaces are _
   - name: dump_date
-    title: ダンプの日付
+    title:
+      ja: ダンプの日付
+      en: Dump date
   - name: source_sha256
-    title: 元のファイル
-    description: このページを読んだダンプ（page.sql.gz）の sha256。source_files の sha256 で結合できる
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: このページを読んだダンプ（page.sql.gz）の sha256。source_files の sha256 で結合できる
+      en: sha256 of the dump (page.sql.gz) from which this page was read. Can be joined with sha256 in source_files
