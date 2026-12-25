@@ -19,23 +19,41 @@ sources:
     url: https://dumps.wikimedia.org/other/pageview_complete/
 columns:
   - name: view_date
-    title: 日付
+    title:
+      ja: 日付
+      en: Date
     description: UTC
   - name: page_id
-    title: ページ ID
+    title:
+      ja: ページ ID
+      en: Page ID
     description: pages.page_id
   - name: views
-    title: 閲覧数
-    description: 人のアクセス
+    title:
+      ja: 閲覧数
+      en: Number of views
+    description:
+      ja: 人のアクセス
+      en: Human access
   - name: desktop_views
-    title: 閲覧数（PC）
+    title:
+      ja: 閲覧数（PC）
+      en: Number of views (PC)
   - name: mobile_web_views
-    title: 閲覧数（モバイル Web）
+    title:
+      ja: 閲覧数（モバイル Web）
+      en: Number of views (mobile web)
   - name: mobile_app_views
-    title: 閲覧数（アプリ）
+    title:
+      ja: 閲覧数（アプリ）
+      en: Number of views (app)
   - name: automated_views
-    title: bot の閲覧数
-    description: bot と判定されたアクセス
+    title:
+      ja: bot の閲覧数
+      en: Bot views
+    description:
+      ja: bot と判定されたアクセス
+      en: Access judged to be a bot
 metrics:
   - {name: views, agg: sum, expr: views}
   - {name: desktop_views, agg: sum, expr: desktop_views}
