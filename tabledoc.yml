@@ -46,6 +46,8 @@ contributors:
 update_frequency: daily
 schemas:
   - name: pageviews
-    title: ページビュー
+    title:
+      ja: ページビュー
+      en: Page views
 
 synonyms: [ウィキペディアの閲覧数, Wikipedia のアクセス数, ページビュー, PV]
