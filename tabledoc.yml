@@ -14,16 +14,25 @@ description:
     Source: Wikimedia Foundation "Pageview complete dumps" (CC0) and the database dumps of Japanese Wikipedia. Processed by Queria.
 image: cover.png
 topics:
-  - Wikipedia
-  - ウィキペディア
-  - ページビュー
-  - 閲覧数
-  - アクセス数
-  - アクセスログ
-  - 時系列
-  - トレンド
-  - bot
-  - Wikimedia
+  ja:
+    - Wikipedia
+    - ウィキペディア
+    - ページビュー
+    - 閲覧数
+    - アクセス数
+    - アクセスログ
+    - 時系列
+    - トレンド
+    - bot
+    - Wikimedia
+  en:
+    - Wikipedia
+    - page views
+    - access logs
+    - time series
+    - trends
+    - bot
+    - Wikimedia
 language: ja
 licenses:
   - CC0-1.0
