@@ -76,7 +76,7 @@
   "resources": [
     {
       "name": "metrics",
-      "path": "semantic/wikipedia.ossie.yaml"
+      "path": "semantics/wikipedia.ossie.yaml"
     }
   ]
 }
