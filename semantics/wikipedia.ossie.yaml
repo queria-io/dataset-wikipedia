@@ -1,0 +1,79 @@
+version: 0.3.0.dev0
+name: wikipedia
+datasets:
+- name: pageviews__top_pages_daily
+  source:
+    kind: table
+    identifier:
+    - pageviews
+    - top_pages_daily
+  fields:
+  - name: src_views
+    expression:
+      sql: '"views"'
+  metrics:
+  - name: views
+    expression:
+      sql: sum(src_views)
+- name: pageviews__views_by_page_daily
+  source:
+    kind: table
+    identifier:
+    - pageviews
+    - views_by_page_daily
+  fields:
+  - name: src_views
+    expression:
+      sql: '"views"'
+  - name: src_desktop_views
+    expression:
+      sql: '"desktop_views"'
+  - name: src_mobile_web_views
+    expression:
+      sql: '"mobile_web_views"'
+  - name: src_mobile_app_views
+    expression:
+      sql: '"mobile_app_views"'
+  - name: src_automated_views
+    expression:
+      sql: '"automated_views"'
+  metrics:
+  - name: views
+    expression:
+      sql: sum(src_views)
+  - name: desktop_views
+    expression:
+      sql: sum(src_desktop_views)
+  - name: mobile_web_views
+    expression:
+      sql: sum(src_mobile_web_views)
+  - name: mobile_app_views
+    expression:
+      sql: sum(src_mobile_app_views)
+  - name: automated_views
+    expression:
+      sql: sum(src_automated_views)
+- name: pageviews__views_by_page_hourly
+  source:
+    kind: table
+    identifier:
+    - pageviews
+    - views_by_page_hourly
+  fields:
+  - name: src_views
+    expression:
+      sql: '"views"'
+  - name: access_method
+    expression:
+      sql: '"access_method"'
+    dimension:
+      is_time: false
+  - name: agent_type
+    expression:
+      sql: '"agent_type"'
+    dimension:
+      is_time: false
+  metrics:
+  - name: views
+    expression:
+      sql: sum(src_views)

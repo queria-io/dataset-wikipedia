@@ -55,9 +55,3 @@ columns:
     description:
       ja: bot と判定されたアクセス
       en: Access judged to be a bot
-metrics:
-  - {name: views, agg: sum, expr: views}
-  - {name: desktop_views, agg: sum, expr: desktop_views}
-  - {name: mobile_web_views, agg: sum, expr: mobile_web_views}
-  - {name: mobile_app_views, agg: sum, expr: mobile_app_views}
-  - {name: automated_views, agg: sum, expr: automated_views}
