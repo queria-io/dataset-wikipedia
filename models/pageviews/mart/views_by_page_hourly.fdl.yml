@@ -38,7 +38,6 @@ columns:
     description:
       ja: desktop（PC）、mobile-web（モバイルのブラウザ）、mobile-app（公式アプリ）
       en: desktop (PC), mobile-web (mobile browser), mobile-app (official app)
-    dimension: categorical
   - name: agent_type
     title:
       ja: 利用者の種類
@@ -46,7 +45,6 @@ columns:
     description:
       ja: user（人）、automated（bot と判定されたアクセス）
       en: user (person), automated (access judged to be a bot)
-    dimension: categorical
   - name: views
     title:
       ja: 閲覧数
