@@ -72,11 +72,5 @@
   "fdl:dbt": {
     "manifest": "target/manifest.json",
     "sql": true
-  },
-  "resources": [
-    {
-      "name": "metrics",
-      "path": "semantics/wikipedia.ossie.yaml"
-    }
-  ]
+  }
 }

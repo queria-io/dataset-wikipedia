@@ -45,3 +45,5 @@ columns:
     description:
       ja: 人のアクセス
       en: Human access
+metrics:
+  - {name: views, agg: sum, expr: views}
